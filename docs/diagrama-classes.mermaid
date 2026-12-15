@@ -1,0 +1,71 @@
+classDiagram
+direction TB
+
+class Exibivel {
+  <<interface>>
+  +exibir() String
+}
+class Pessoa {
+  <<abstract>>
+  -String nome
+  -String cpf
+  -String email
+  +getNome() String
+  +getCpf() String
+  +getEmail() String
+  +setNome(String)
+  +setCpf(String)
+  +setEmail(String)
+}
+class Paciente {
+  -String telefone
+  +getTelefone() String
+  +setTelefone(String)
+  +exibir() String
+}
+class Medico {
+  -String especialidade
+  +getEspecialidade() String
+  +setEspecialidade(String)
+  +exibir() String
+}
+class Consulta {
+  <<record>>
+  Paciente paciente
+  Medico medico
+  LocalDateTime dataHora
+  +exibir() String
+}
+class Clinica {
+  -ArrayList~Paciente~ pacientes
+  -ArrayList~Medico~ medicos
+  -ArrayList~Consulta~ consultas
+  +getPacientes() ArrayList~Paciente~
+  +getMedicos() ArrayList~Medico~
+  +getConsultas() ArrayList~Consulta~
+  +agendar(Paciente, Medico, LocalDateTime)
+  +remarcar(int, LocalDateTime)
+  +cancelar(int)
+  +excluirPaciente(int)
+  +excluirMedico(int)
+}
+class AgendamentoException {
+  <<exception>>
+}
+class Main {
+  +main(String[])$
+}
+
+Exibivel <|.. Pessoa
+Exibivel <|.. Consulta
+Pessoa <|-- Paciente
+Pessoa <|-- Medico
+RuntimeException <|-- AgendamentoException
+Consulta --> Paciente
+Consulta --> Medico
+Clinica o-- Paciente
+Clinica o-- Medico
+Clinica o-- Consulta
+Main --> Clinica
+Pessoa ..> AgendamentoException : lança
+Clinica ..> AgendamentoException : lança
